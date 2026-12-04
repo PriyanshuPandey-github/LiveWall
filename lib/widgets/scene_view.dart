@@ -504,11 +504,34 @@ class ParticlePainter extends CustomPainter {
         if (b.style == 'smoke') {
           p.maskFilter = const MaskFilter.blur(BlurStyle.normal, 7);
         }
-        canvas.drawCircle(
-          Offset(x, y),
-          (b.style == 'smoke' ? 12 : 2.5) * (1 + t),
-          p,
-        );
+        if (b.style == 'stars') {
+          final r = 4 * (1 + t);
+          final star = Path();
+          for (var point = 0; point < 8; point++) {
+            final angle = point * math.pi / 4;
+            final reach = point.isEven ? r : r * .28;
+            final px = x + math.cos(angle) * reach;
+            final py = y + math.sin(angle) * reach;
+            if (point == 0) {
+              star.moveTo(px, py);
+            } else {
+              star.lineTo(px, py);
+            }
+          }
+          canvas.drawPath(star..close(), p);
+        } else if (b.style == 'sparks') {
+          canvas.drawLine(
+            Offset(x, y),
+            Offset(x + math.cos(a) * 9, y + math.sin(a) * 9),
+            p..strokeWidth = 1.5,
+          );
+        } else {
+          canvas.drawCircle(
+            Offset(x, y),
+            (b.style == 'smoke' ? 12 : 2.5) * (1 + t),
+            p,
+          );
+        }
       }
     }
   }

@@ -71,6 +71,10 @@ WallProject preset(String name) {
   ];
   if (name == 'Parallax World') {
     title.text = 'A LITTLE\nPERSPECTIVE';
+    bg.depth = 5;
+    normal.depth = 35;
+    gear.depth = 35;
+    title.depth = 60;
     p.rules = [
       WallRule(
         trigger: TriggerKind.tiltLeft,

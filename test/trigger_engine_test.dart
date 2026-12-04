@@ -265,6 +265,20 @@ void main() {
     final p = WallProject(layers: [l, l]);
     expect(() => WallProject.fromJson(p.toJson()), throwsFormatException);
   });
+  test('imported trigger zones stay within screen bounds', () {
+    final r = WallRule.fromJson({
+      'zoneX': 4,
+      'zoneY': -2,
+      'zoneW': 8,
+      'zoneH': -1,
+      'sensitivity': double.infinity,
+    });
+    expect(r.zoneX, .95);
+    expect(r.zoneY, 0);
+    expect(r.zoneW, closeTo(.05, .00001));
+    expect(r.zoneH, .05);
+    expect(r.sensitivity, .5);
+  });
   test('five presets are serializable and editable', () {
     for (final name in presetNames) {
       final p = preset(name).snapshot();

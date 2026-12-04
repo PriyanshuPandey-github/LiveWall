@@ -43,8 +43,9 @@ class _EditorScreenState extends State<EditorScreen>
     p = widget.project;
     selected = p.layers.lastOrNull?.id;
     _engine();
+    final targetFps = context.read<StudioProvider>().fps;
     ticker = createTicker((t) {
-      if ((t - last).inMicroseconds >= 33333) {
+      if ((t - last).inMicroseconds >= 1000000 / targetFps) {
         engine.tick((t - last).inMicroseconds / 1e6);
         last = t;
       }

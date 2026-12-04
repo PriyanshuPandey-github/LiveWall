@@ -115,6 +115,7 @@ class Choice<T> extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 5),
     child: DropdownButtonFormField<T>(
+      key: ValueKey<Object>((title, value)),
       isExpanded: true,
       initialValue: values.contains(value) ? value : null,
       decoration: InputDecoration(labelText: title),

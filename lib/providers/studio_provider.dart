@@ -18,6 +18,12 @@ class StudioProvider extends ChangeNotifier {
       quality = m['quality'] as String? ?? 'High';
     }
   }
+  int get fps {
+    final target =
+        {'Low': 20, 'Medium': 30, 'High': 45, 'Ultra': 60}[quality] ?? 45;
+    return saver && target > 30 ? 30 : target;
+  }
+
   Future<void> seed() async {
     if (projects.isEmpty && !storage.box.containsKey('_settings')) {
       final demo = preset('Luffy Gear 5 Demo');

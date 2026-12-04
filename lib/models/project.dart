@@ -58,8 +58,11 @@ String label(Enum e) => e.name
     .replaceFirstMapped(RegExp(r'^.'), (m) => m[0]!.toUpperCase());
 String uid() =>
     '${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}${Random.secure().nextInt(1 << 30).toRadixString(36)}';
-double numValue(Map m, String k, double fallback) =>
-    (m[k] as num?)?.toDouble() ?? fallback;
+double numValue(Map m, String k, double fallback) {
+  final value = (m[k] as num?)?.toDouble();
+  return value != null && value.isFinite ? value : fallback;
+}
+
 T enumValue<T extends Enum>(List<T> values, Object? name, T fallback) =>
     values.where((v) => v.name == name).firstOrNull ?? fallback;
 
@@ -264,10 +267,18 @@ class WallRule {
     enabled: m['enabled'] != false,
     sensitivity: numValue(m, 'sensitivity', .5).clamp(0, 1),
     seconds: numValue(m, 'seconds', 5).clamp(.2, 86400),
-    zoneX: numValue(m, 'zoneX', .1),
-    zoneY: numValue(m, 'zoneY', .1),
-    zoneW: numValue(m, 'zoneW', .8),
-    zoneH: numValue(m, 'zoneH', .8),
+    zoneX: numValue(m, 'zoneX', .1).clamp(0, .95),
+    zoneY: numValue(m, 'zoneY', .1).clamp(0, .95),
+    zoneW: numValue(
+      m,
+      'zoneW',
+      .8,
+    ).clamp(.05, 1 - numValue(m, 'zoneX', .1).clamp(0, .95)),
+    zoneH: numValue(
+      m,
+      'zoneH',
+      .8,
+    ).clamp(.05, 1 - numValue(m, 'zoneY', .1).clamp(0, .95)),
     actions: (m['actions'] as List? ?? [])
         .map((a) => WallAction.fromJson(a as Map))
         .toList(),

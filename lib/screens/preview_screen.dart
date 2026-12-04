@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:provider/provider.dart';
+import '../providers/studio_provider.dart';
 import '../models/project.dart';
 import '../services/platform_bridge.dart';
 import '../services/trigger_engine.dart';
@@ -26,9 +28,10 @@ class _PreviewScreenState extends State<PreviewScreen>
     WidgetsBinding.instance.addObserver(this);
     engine = TriggerEngine(widget.project, effect: (a) => inputs.effect(a));
     inputs = DeviceInputs(engine)..start();
+    final targetFps = context.read<StudioProvider>().fps;
     ticker = createTicker((t) {
       final dt = (t - last).inMicroseconds / 1e6;
-      if (dt >= 1 / 60) {
+      if (dt >= 1 / targetFps) {
         fps = fps * .9 + (1 / dt) * .1;
         engine.tick(dt);
         last = t;

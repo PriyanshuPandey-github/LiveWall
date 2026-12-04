@@ -11,6 +11,7 @@ import 'package:livewall_studio/services/storage_service.dart';
 import 'package:livewall_studio/services/presets.dart';
 import 'package:livewall_studio/screens/editor_screen.dart';
 import 'package:livewall_studio/screens/home_screen.dart';
+import 'package:livewall_studio/widgets/controls.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -42,6 +43,27 @@ void main() {
     value: studio,
     child: MaterialApp(theme: studioTheme, home: screen),
   );
+  testWidgets('property choices follow external layer selection', (
+    tester,
+  ) async {
+    Widget choice(String value) => MaterialApp(
+      home: Scaffold(
+        body: Choice<String>(
+          title: 'Crop',
+          value: value,
+          values: const ['fill', 'circle'],
+          text: (v) => v,
+          onChanged: (_) {},
+        ),
+      ),
+    );
+    await tester.pumpWidget(choice('fill'));
+    await tester.pumpWidget(choice('circle'));
+    final field = tester.state<FormFieldState<String>>(
+      find.byType(DropdownButtonFormField<String>),
+    );
+    expect(field.value, 'circle');
+  });
   testWidgets('project gallery renders and searches on a small phone', (
     tester,
   ) async {
