@@ -2,7 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSPhotoLibraryUsageDescription</key>
+	<key>UIUserInterfaceStyle</key>
+<string>Dark</string>
+<key>NSPhotoLibraryUsageDescription</key>
 <string>Choose images and videos for your wallpaper layers.</string>
 <key>NSCameraUsageDescription</key>
 <string>Take a photo for your wallpaper project.</string>
